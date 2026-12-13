@@ -1,0 +1,36 @@
+script.js
+
+const taskForm = document.getElementById("taskForm");
+const taskInput = document.getElementById("taskInput");
+const taskList = document.getElementById("taskList");
+
+if (taskForm && taskInput && taskList) {
+  taskForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const task = taskInput.value.trim();
+
+    if (task === "") return;
+
+    const li = document.createElement("li");
+    const span = document.createElement("span");
+    const button = document.createElement("button");
+
+    span.textContent = task;
+    button.textContent = "✓";
+
+    span.addEventListener("click", function() {
+      li.classList.toggle("completed");
+    });
+
+    button.addEventListener("click", function() {
+      li.remove();
+    });
+
+    li.appendChild(span);
+    li.appendChild(button);
+
+    taskList.appendChild(li);
+    taskInput.value = "";
+  });
+}
